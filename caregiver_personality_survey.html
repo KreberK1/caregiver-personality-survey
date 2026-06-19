@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Caregiver Personality Match Survey</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f4f6f5;
+    margin: 0;
+    padding: 0;
+    color: #2c2c2a;
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: #1d6e56;
+  }
+  .header p {
+    font-size: 15px;
+    color: #5f5e5a;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e3e1d8;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .field input[type=text] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid #cfcdc3;
+    font-size: 14px;
+  }
+  .trait-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e1f5ee;
+    color: #0f6e56;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+  .trait-title {
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .trait-sub {
+    font-size: 13px;
+    color: #5f5e5a;
+    margin: 0 0 14px 34px;
+  }
+  .scale {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 34px;
+    gap: 6px;
+  }
+  .scale-option {
+    flex: 1;
+    text-align: center;
+  }
+  .scale-option input {
+    display: none;
+  }
+  .scale-option .dot {
+    width: 100%;
+    padding: 10px 4px;
+    border-radius: 8px;
+    border: 1.5px solid #d3d1c7;
+    font-size: 12px;
+    color: #5f5e5a;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .scale-option input:checked + .dot {
+    background: #0f6e56;
+    border-color: #0f6e56;
+    color: #fff;
+    font-weight: 600;
+  }
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 34px;
+    font-size: 11px;
+    color: #888780;
+    margin-top: 4px;
+    margin-bottom: 22px;
+  }
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 8px;
+    border: 1px solid #cfcdc3;
+    padding: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    min-height: 70px;
+    resize: vertical;
+  }
+  .submit-btn {
+    width: 100%;
+    padding: 13px;
+    background: #0f6e56;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .submit-btn:hover {
+    background: #0c5945;
+  }
+  .submit-btn:disabled {
+    background: #9fe1cb;
+    cursor: default;
+  }
+  .progress-wrap {
+    background: #e8e6dd;
+    border-radius: 6px;
+    height: 6px;
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: #1d9e75;
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+  .success {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .success .icon {
+    font-size: 44px;
+    margin-bottom: 10px;
+  }
+  .success h2 {
+    color: #0f6e56;
+    margin: 0 0 8px;
+  }
+  .success p {
+    color: #5f5e5a;
+    font-size: 14px;
+  }
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: #888780;
+    margin-top: 18px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <h1>🤝 Caregiver Personality Match Survey</h1>
+    <p>Help us learn what makes you, <em>you</em> — so we can match you with clients who'll love your style! Rate yourself honestly on each trait below. There are no wrong answers, just better matches.</p>
+  </div>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <form id="surveyForm">
+    <div class="card">
+      <div class="field">
+        <label>Your full name</label>
+        <input type="text" name="name" id="nameInput" placeholder="Jane Doe" required>
+      </div>
+    </div>
+
+    <div class="card" id="traitsCard"></div>
+
+    <div class="card">
+      <div class="trait-title">💬 Anything else about your personality clients should know?</div>
+      <textarea name="extra" placeholder="Optional — share anything that helps us find your best match!"></textarea>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submitBtn" disabled>Submit Survey</button>
+    <p class="footer-note">Your answers help us build the best possible match for both you and our clients. Thank you! 💚</p>
+  </form>
+
+  <div class="success" id="successMsg" style="display:none;">
+    <div class="icon">🎉</div>
+    <h2>Thanks for sharing!</h2>
+    <p>Your personality profile has been recorded. We'll use this to find your perfect client match.</p>
+  </div>
+
+</div>
+
+<script>
+const traits = [
+  { title: "Chatty vs. Quiet", sub: "Do you love conversation, or prefer calm, comfortable silence?", left: "Quiet", right: "Chatty" },
+  { title: "Energetic vs. Laid-back", sub: "High energy and upbeat, or relaxed and steady?", left: "Laid-back", right: "Energetic" },
+  { title: "Structured vs. Go-with-the-flow", sub: "Do you like routines and schedules, or are you adaptable and flexible?", left: "Flexible", right: "Structured" },
+  { title: "Nurturing/Affectionate vs. Respectfully Independent", sub: "Warm and hands-on, or more give-them-space?", left: "Independent", right: "Nurturing" },
+  { title: "Humorous/Playful vs. Calm/Serious", sub: "Quick to joke around, or more even-keeled?", left: "Calm/Serious", right: "Playful" },
+  { title: "Patient vs. Get-things-done", sub: "Comfortable with a slower pace, or prefer efficiency?", left: "Patient", right: "Efficient" },
+  { title: "Detail-oriented vs. Big-picture", sub: "Do you notice the little things, or focus on the overall experience?", left: "Big-picture", right: "Detail-oriented" },
+  { title: "Comfortable with pets/noise vs. Prefers calm environments", sub: "Energized by a lively household, or prefer quiet settings?", left: "Prefers calm", right: "Loves lively" }
+];
+
+const traitsCard = document.getElementById('traitsCard');
+
+traits.forEach((t, i) => {
+  const div = document.createElement('div');
+  div.style.marginBottom = i < traits.length - 1 ? '22px' : '0';
+  div.innerHTML = `
+    <div class="trait-title"><span class="trait-num">${i+1}</span>${t.title}</div>
+    <div class="trait-sub">${t.sub}</div>
+    <div class="scale">
+      ${[1,2,3,4,5].map(v => `
+        <label class="scale-option">
+          <input type="radio" name="trait${i}" value="${v}" required>
+          <span class="dot">${v}</span>
+        </label>
+      `).join('')}
+    </div>
+    <div class="scale-labels"><span>${t.left}</span><span>${t.right}</span></div>
+  `;
+  traitsCard.appendChild(div);
+});
+
+const form = document.getElementById('surveyForm');
+const submitBtn = document.getElementById('submitBtn');
+const progressBar = document.getElementById('progressBar');
+const nameInput = document.getElementById('nameInput');
+
+function updateProgress() {
+  const radios = form.querySelectorAll('input[type=radio]');
+  const totalGroups = traits.length;
+  let answered = 0;
+  for (let i = 0; i < totalGroups; i++) {
+    if (form.querySelector(`input[name="trait${i}"]:checked`)) answered++;
+  }
+  const nameFilled = nameInput.value.trim().length > 0 ? 1 : 0;
+  const totalSteps = totalGroups + 1;
+  const pct = Math.round(((answered + nameFilled) / totalSteps) * 100);
+  progressBar.style.width = pct + '%';
+  submitBtn.disabled = !(answered === totalGroups && nameFilled);
+}
+
+form.addEventListener('input', updateProgress);
+form.addEventListener('change', updateProgress);
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  form.style.display = 'none';
+  document.querySelector('.progress-wrap').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+});
+</script>
+</body>
+</html>
